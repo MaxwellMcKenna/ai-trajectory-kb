@@ -1,0 +1,9 @@
+.venv/
+data/kb.sqlite
+data/corpus.lance/
+data/raw/
+__pycache__/
+*.pyc
+.DS_Store
+*.egg-info/
+.pqa/

@@ -1,0 +1,46 @@
+# Trajectory eval set. Run after every refresh: a correct answer must cite
+# sources and contain the listed must_include elements. This is the spec the
+# whole KB is built to satisfy (Codex revision: define questions first).
+
+- q: "How has frontier training compute (FLOP) scaled year over year since 2018?"
+  must_include: [per-year max/avg FLOP, named frontier models, the ~OOM/yr rate]
+  sources: [epoch_models]
+
+- q: "Which orgs have trained the largest runs, and how concentrated is the frontier?"
+  must_include: [top orgs by max compute, concentration trend, accessibility mix]
+  sources: [epoch_models, model_releases]
+
+- q: "What is the trajectory of open-weights vs closed frontier models?"
+  must_include: [open vs closed counts over time, capability gap, named examples]
+  sources: [epoch_models, sources(model_card)]
+
+- q: "How have benchmark scores moved on key evals over the last 3 years?"
+  must_include: [scenario, score deltas with dates, saturation notes]
+  sources: [helm_results, ai_index_metrics]
+
+- q: "What changed between consecutive iterations of a given model family?"
+  must_include: [version deltas, dates, compute/param/accessibility changes, source]
+  sources: [model_releases, sources(release_notes|system_card)]
+
+- q: "Where is inference-time / test-time compute heading per primary sources?"
+  must_include: [named systems, dated claims, the shift narrative, citations]
+  sources: [sources(blog|system_card), papers]
+
+- q: "What does the data say about training-data scaling and data bottlenecks?"
+  must_include: [dataset-size trend, named papers, the bottleneck argument]
+  sources: [papers, epoch_models, ai_index_metrics]
+
+- q: "Cost trajectory: how has frontier training cost (USD) evolved?"
+  must_include: [cost-per-run trend, named models, hardware shift]
+  sources: [epoch_models]
+
+- q: "Which capabilities crossed thresholds in the last 12 months, per primary docs?"
+  must_include: [capability, model, dated source (not just a paper), confidence]
+  sources: [sources(system_card|release_notes), helm_results]
+
+- q: "What is the energy/compute-hardware story behind recent frontier models?"
+  must_include: [hardware type/quantity, power draw, named models, source]
+  sources: [epoch_models, sources(blog)]
+
+# Extend toward 30-50 as coverage grows. Each new q must name required
+# evidence AND which source kinds (esp. primary, non-paper) must back it.

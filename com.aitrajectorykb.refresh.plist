@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS LaunchAgent: daily arXiv incremental refresh.
+
+  Install (one-time):
+    cp /Volumes/CrucialX9/Win/ai-trajectory-kb/com.aitrajectorykb.refresh.plist \
+       ~/Library/LaunchAgents/
+    launchctl bootstrap gui/$UID ~/Library/LaunchAgents/com.aitrajectorykb.refresh.plist
+    launchctl enable gui/$UID/com.aitrajectorykb.refresh
+
+  Disable:
+    launchctl bootout gui/$UID/com.aitrajectorykb.refresh
+
+  Run now (sanity test):
+    launchctl kickstart -k gui/$UID/com.aitrajectorykb.refresh
+
+  Caveats: launchd only fires when the Mac is awake; if missed (sleeping),
+  next day's run catches up via the watermark — that's the point of the
+  watermark design. No data loss either way.
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.aitrajectorykb.refresh</string>
+
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Volumes/CrucialX9/Win/ai-trajectory-kb/refresh.sh</string>
+  </array>
+
+  <key>WorkingDirectory</key>
+  <string>/Volumes/CrucialX9/Win/ai-trajectory-kb</string>
+
+  <!-- Daily at 04:30 local time (low-traffic for arXiv OAI). Edit if needed. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>    <integer>4</integer>
+    <key>Minute</key>  <integer>30</integer>
+  </dict>
+
+  <key>RunAtLoad</key>          <false/>
+  <key>KeepAlive</key>          <false/>
+  <key>ProcessType</key>        <string>Background</string>
+  <key>Nice</key>               <integer>10</integer>
+
+  <key>StandardOutPath</key>
+  <string>/Volumes/CrucialX9/Win/ai-trajectory-kb/data/raw/refresh.stdout.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Volumes/CrucialX9/Win/ai-trajectory-kb/data/raw/refresh.stderr.log</string>
+</dict>
+</plist>

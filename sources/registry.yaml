@@ -1,0 +1,51 @@
+# Primary-industry-source registry (Codex revision: first-class, BEFORE papers).
+# Frontier-model history lives in cards/release-notes/blogs, not papers.
+# Each entry: org, kind, url, optional css/scope hint. Fetched + snapshotted
+# append-only into the `sources` table with sha256. Public pages only;
+# trafilatura extraction; polite rate limiting; robots respected.
+
+orgs:
+  - org_id: openai
+    name: OpenAI
+    sources:
+      - {kind: blog,          url: "https://openai.com/news/"}
+      - {kind: release_notes, url: "https://help.openai.com/en/articles/6825453-chatgpt-release-notes"}
+      - {kind: api_changelog, url: "https://platform.openai.com/docs/changelog"}
+  - org_id: anthropic
+    name: Anthropic
+    sources:
+      - {kind: blog,          url: "https://www.anthropic.com/news"}
+      - {kind: release_notes, url: "https://docs.anthropic.com/en/release-notes/overview"}
+      - {kind: model_card,    url: "https://www.anthropic.com/transparency"}
+  - org_id: google-deepmind
+    name: Google DeepMind
+    sources:
+      - {kind: blog,          url: "https://deepmind.google/discover/blog/"}
+      - {kind: release_notes, url: "https://ai.google.dev/gemini-api/docs/changelog"}
+  - org_id: meta-ai
+    name: Meta AI
+    sources:
+      - {kind: blog,          url: "https://ai.meta.com/blog/"}
+      - {kind: model_card,    url: "https://www.llama.com/docs/model-cards-and-prompt-formats/"}
+  - org_id: mistral
+    name: Mistral AI
+    sources:
+      - {kind: blog,          url: "https://mistral.ai/news/"}
+  - org_id: deepseek
+    name: DeepSeek
+    sources:
+      - {kind: blog,          url: "https://api-docs.deepseek.com/news/"}
+  - org_id: xai
+    name: xAI
+    sources:
+      - {kind: blog,          url: "https://x.ai/news"}
+  - org_id: qwen
+    name: Qwen (Alibaba)
+    sources:
+      - {kind: blog,          url: "https://qwenlm.github.io/blog/"}
+
+# Trajectory data/benchmark primary sources (non-paper, first-class):
+trackers:
+  - {org_id: epoch,    kind: dataset,   url: "https://epoch.ai/data/ai-models"}
+  - {org_id: lmarena,  kind: benchmark, url: "https://lmarena.ai/leaderboard"}
+  - {org_id: stanford-crfm, kind: benchmark, url: "https://crfm.stanford.edu/helm/"}

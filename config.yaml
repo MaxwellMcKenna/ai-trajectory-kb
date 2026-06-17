@@ -1,0 +1,82 @@
+# ai-trajectory-kb scope & sources
+
+scope:
+  # Transformer onward by default; widen if you want the deep-learning run-up.
+  date_from: "2017-01-01"
+  date_to: null            # null = today
+
+# Comprehensive in-domain scope: AI progress + robotics + compute + energy.
+arxiv_categories:
+  - cs.AI      # artificial intelligence
+  - cs.LG      # machine learning
+  - cs.CL      # computation & language (NLP/LLMs)
+  - cs.CV      # vision (multimodal)
+  - cs.NE      # neural & evolutionary
+  - cs.RO      # robotics
+  - cs.MA      # multi-agent
+  - cs.AR      # hardware / compute architecture
+  - cs.DC      # distributed/parallel compute
+  - stat.ML    # statistical ML
+  - eess.SY    # systems & control (energy/grid/control)
+
+# arXiv OAI-PMH archive-level sets to walk (sub-cats filtered from records).
+arxiv_oai_sets:
+  - cs
+  - stat
+  - eess
+
+# Tight ML/DL/NLP concepts ONLY — the broad level-1 "Artificial intelligence"
+# concept was empirically shown to pull MIMO/PLS-SEM/drug-discovery noise and
+# MISS the Transformer/GPT/scaling-laws trajectory. Intersected with the arXiv
+# source anchor below: arXiv ∩ these concepts = the AI-progress corpus.
+openalex_concepts:
+  - "Machine learning"
+  - "Deep learning"
+  - "Natural language processing"
+  - "Artificial neural network"
+
+# OpenAlex source id for arXiv (Cornell). Corpus = arXiv ∩ concepts ∩ date.
+openalex_arxiv_source: "S4306400194"
+
+# Trajectory-relevant topic allowlist applied to titles/abstracts for corpus scoping.
+topic_allowlist:
+  - scaling law
+  - emergent abilities
+  - foundation model
+  - frontier model
+  - mixture of experts
+  - chain of thought
+  - reinforcement learning from human feedback
+  - inference-time scaling
+  - test-time compute
+  - reasoning model
+  - agent
+  - retrieval augmented
+  - training compute
+  - data scaling
+  - model evaluation
+  - alignment
+
+sources:
+  epoch:
+    enabled: true          # CC-BY; pip install epochai
+  ai_index:
+    enabled: true          # Stanford HAI 2026 public data (CC-BY)
+  helm:
+    enabled: true          # crfm-helm-public results ZIP
+  openalex:
+    enabled: true          # CC0; API slice only (NOT the 1.6TB snapshot)
+    mailto: "research-contact@example.com"   # OpenAlex polite pool
+  s2orc:
+    enabled: true          # ODC-BY full text; needs free API key
+    api_key_env: "SEMANTIC_SCHOLAR_API"  # matches /Volumes/CrucialX9/Win/.env
+
+embeddings:
+  model: "BAAI/bge-base-en-v1.5"       # local, MPS; bge-small to save RAM
+  device: "mps"
+  batch_size: 16                        # conservative for 16GB
+
+paths:
+  sqlite: "data/kb.sqlite"
+  lance: "data/corpus.lance"
+  raw: "data/raw"
